@@ -1,0 +1,136 @@
+Cybersecurity in THIS Order to Land in 2027
+
+Networking
+———————————
+01: OSI Model
+02: TCP/IP model
+03: IP Addressing
+04: Subnetting
+05: DNS
+06: DHCP
+07: HTTP & HTTPS
+08: TCP & UDP
+09: Ports & protocols
+10: Routing & Switching
+11: Firewalls
+12: VPN
+
+Operating Systems(OS) 
+——————————————————
+01: Linux Fundamentals
+02: Linux Commands
+03: File Permissions
+04: User & Groups
+05: Windows Fundmentals
+06: Windows Registry
+07: PowerShell
+08: Command Prompt
+09: Process management
+10: System Lags
+11: Active Directary 
+12: System Administration
+
+CyberSecurity Fundamentals
+—————————————————————
+01: CIA Triad
+02: Authentication
+03: Authorization
+04: Encryption
+05: Hashing
+06: Assess Contral
+07: Networking Security
+08: Endpoint Security 
+09:  Web Security 
+10: Vulnerability Management
+11: Security policies
+12: Multi Factor Authenticaticon
+
+Ethical Hacking
+————————————
+01: Reconnaissance
+02: Footprinting
+03: Port Scanning
+04: Nmap
+05: Wireshark
+06: Burp Suite
+07: Metasploit
+08: OWASP Top 10
+09: SQL Injection
+10: Cross Site Scripting
+11: Vulnerability Scanning
+12: Penetrations Testing
+
+Security Monitoring
+———————————————
+01: Log Analysis
+02: Event Monitoring
+03: SIEM Fundamentals
+04: Splunk
+05: Microsoft Sentinel
+06: Elastic Security
+07: Threat Detection
+08: Security Alerts
+09: Incident Correltions
+10: Use Case Development
+11: Threat Intellingence
+12: MITRE ATT & CK
+
+Incident Response
+—————-————————
+01: Incident identification
+02: Incident Classification
+03: Threat Investigation
+04: Evidence Collection
+05: Digital Forensics
+06: Security Reporting
+07: Malware Analysis
+08: Containment
+09: Eradication
+10: Recovery
+11: Root Cause Analysis
+12: Incident Documentations
+
+Security Automation
+———————————————
+01: Python Basics
+02: Bash Scripting
+03: PowerShell Scripting
+04: Log Parsing
+05: Security Automation
+06: API Integration
+07: IOC Extraction
+08: YARA Rules
+09: Regular Expressions
+10: Automated Alerting
+11: Threat Huntiting 
+12: Security PlayBooks
+
+* SIEM
+* Phishing Email Datection System
+* Vulnerability Assessment Lab
+* Network Traffic Using Wireshark
+
+Live lab links
+————————
+01: https://netsim.networkershome.com (networking netsim)
+02: https://fortinet.networkershome.com (networking fortinet)
+03: https://dnac.networkershome.com  (networking dnce)
+04: https://sdwan-demo.networkershome.com (networking sdwan)
+05: https://paloalto-fw.networkershome.com (networking paloalto)
+06: https://ise.networkershome.com (networking ise)
+07: https://attacksim.networkershome.com (networking attacksim)
+08: https://zscaler.networkershome.com/zia/dashboard/security ( networking zscaler)
+
+Primers
+——————
+01: https://electronics-101-six.vercel.app 
+02: https://protocol-explorer-alpha.vercel.app 
+03: https://designed-to-scale.vercel.app 
+04: https://learn-esp32.vercel.app 
+05: https://byte-sized-algorithms.vercel.app/#/big-o/1 
+06: https://well-kept-secrets.vercel.app 
+07: https://learn-arduino-red.vercel.app 
+08: https://roverkit.vercel.app/#parts 
+09: https://how-its-wired.vercel.app 
+10: 
+
