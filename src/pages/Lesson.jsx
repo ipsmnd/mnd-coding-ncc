@@ -7,6 +7,8 @@ import { Icon } from "../components/Icon.jsx";
 import { useApp } from "../components/AppContext.jsx";
 import { Crumbs, Html, Quiz, SideNav, usePageMeta } from "../components/ui.jsx";
 import { findCourse, findLesson, LESSONS } from "../lib/data.js";
+import { explainersForLesson } from "../lib/explainers.js";
+import { Explainer } from "../components/Explainer.jsx";
 import { prog, saveProg, touch } from "../lib/auth.js";
 import { OSI } from "./labs/NetworkLabs.jsx";
 import { NotFound } from "./System.jsx";
@@ -67,11 +69,14 @@ function LessonView({ c, l }) {
     i >= 0 ? pp.bookmarks.splice(i, 1) : pp.bookmarks.push(l.key);
     saveProg(user, pp); toast(i >= 0 ? "Bookmark removed." : "Lesson bookmarked."); refresh();
   };
+  const xps = explainersForLesson(c.slug, l.title);
+  const Watch = xps.length > 0 && <><h2>Watch it work</h2>{xps.map(x => <div key={x.id} style={{ marginBottom: 20 }}><Explainer ex={x} /></div>)}</>;
   const QuizBox = <div className="card"><Quiz qs={quiz} onDone={onQuiz} /></div>;
 
   let body;
   if (A) body = <>
     <div className="callout"><h4>1 · What it means</h4><Html as="p" html={A.what} /></div>
+    {Watch}
     <h2>Why it matters</h2><Html as="p" html={A.why} />
     <h2>Explanation</h2><Html html={A.body} />
     <h2>Practical example</h2><div className="callout ok"><h4>Example</h4><Html as="p" html={A.example} /></div>
@@ -89,6 +94,7 @@ function LessonView({ c, l }) {
   </>;
   else body = <>
     <div className="alert alert-info"><Icon name="info" /><div><strong>Outline lesson.</strong> The full nine-part write-up for this topic is being authored. Use this outline, the module check and the linked lab to study it now.</div></div>
+    {Watch}
     <h2>Where this fits</h2><p>This lesson is part of <strong>Module {l.module + 1}: {m.title}</strong>. {m.summary}</p>
     <h2>Lessons in this module</h2><ol>{m.lessons.filter(x => x.status === "published").map(x => <li key={x.key}>{x.key === l.key ? <><strong>{x.title}</strong> ← you are here</> : x.title}</li>)}</ol>
     <h2>Key terms to learn</h2><div className="terms">{m.terms.map(t => <span key={t} className="chip chip-blue">{t}</span>)}</div>

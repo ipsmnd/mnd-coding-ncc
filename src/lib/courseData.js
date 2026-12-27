@@ -2622,8 +2622,190 @@ const BASE_COURSES = [
       ["Threat intelligence"],
       ["Have you worked through the key ideas in “Threat intelligence”?", ["Yes — I can explain the main points in my own words", "Not yet — I should review this module again"], 0, "Revisit the module and the linked lab until you can explain its main points without looking."])
   ]
+},
+{
+  slug: "cybersecurity-roadmap-2027", route: "/courses/cybersecurity-roadmap-2027", icon: "shield", accent: "#8B5CF6", isNew: true,
+  title: "Cybersecurity Roadmap 2027: Zero to SOC Analyst", category: "Cybersecurity", level: "Beginner", duration: "24 weeks",
+  short: "Learn cybersecurity in the right order to land a job in 2027: networking, operating systems, security fundamentals, ethical hacking, security monitoring, incident response and automation, then four portfolio projects.",
+  overview: "A step-by-step roadmap that teaches cybersecurity in the order employers expect. You start with networking and operating systems, move through security fundamentals and ethical hacking, then build the blue-team skills a SOC analyst uses every day: log analysis, SIEM, incident response and security automation. Each of the seven stages has twelve lessons and a self-check. The course ends with four portfolio projects you can show to employers.",
+  audience: ["Complete beginners aiming for a cybersecurity job by 2027", "IT support and helpdesk staff moving into security", "Students who want a clear order to study in", "Aspiring SOC analysts and incident responders"],
+  prerequisites: ["Comfort using a computer and a web browser", "No prior networking or security knowledge required", "A computer able to run one or two virtual machines (8 GB RAM recommended) for the later stages", "Agreement to the ethical-use rules above: test only systems you own or are authorised to test"],
+  objectives: ["Explain how networks carry data, from the OSI model to firewalls and VPNs", "Administer Linux and Windows systems, including users, permissions, PowerShell and Active Directory", "Apply core security principles: the CIA triad, authentication, encryption, hashing and access control", "Run authorised reconnaissance, scanning and web testing with Nmap, Wireshark, Burp Suite and Metasploit in a lab", "Monitor and investigate security events in a SIEM such as Splunk, Microsoft Sentinel or Elastic", "Handle an incident from identification to root cause analysis, and automate routine work with Python, Bash and PowerShell"],
+  outcomes: ["Follow a clear, job-focused study order", "Analyse logs and alerts like a SOC analyst", "Finish with four portfolio projects"],
+  skills: ["Networking & subnetting", "Linux & Windows administration", "Active Directory", "Nmap, Wireshark & Burp Suite", "OWASP Top 10", "SIEM (Splunk, Sentinel, Elastic)", "MITRE ATT&CK", "Incident response", "Python & Bash scripting", "YARA rules"],
+  tools: ["VirtualBox, VMware Workstation Player or another hypervisor (free options available)", "A Linux virtual machine and a Windows evaluation virtual machine", "Wireshark, Nmap and Burp Suite Community Edition (all free)", "A free SIEM trial or home lab such as Splunk Free, Elastic or a Microsoft Sentinel trial", "Python 3 and a code editor such as VS Code", "Intentionally vulnerable practice applications run locally (for example OWASP Juice Shop or DVWA)"],
+  faqs: [["Why this order?", "Each stage depends on the one before it. You cannot read a packet capture without networking, investigate an alert without knowing the operating system, or automate a task you have not done by hand. Following the order avoids gaps that slow you down later."], ["Will this course get me a job?", "No course can guarantee a job. This roadmap covers the skills that entry-level SOC and security analyst roles commonly ask for, and the four projects give you work to show in interviews."], ["Can I practise hacking on real websites?", "No. Testing any system without the owner's written permission can be illegal. Every exercise uses systems you own, intentionally vulnerable applications in your own isolated lab, or authorised legal practice platforms."], ["Does this course award a certificate?", "MND CODE does not currently issue certificates or claim accreditation. The content overlaps with entry-level security certifications, but it is independent study, not an official exam preparation programme."]],
+  related: ["blue-team-and-soc-analyst", "digital-forensics-and-incident-response"], next: "blue-team-and-soc-analyst",
+  rules: "All hacking and penetration-testing content is for education and authorised security work only. Only test systems you own or have explicit written permission to test. Unauthorised access is illegal under laws such as India's IT Act 2000, the US CFAA and the UK Computer Misuse Act. Practise in your own lab or in legal platforms (TryHackMe, Hack The Box, PortSwigger Academy, OWASP Juice Shop).",
+  modules: [
+    M("Networking", "Stage 1: how data moves between devices, how addresses and names work, and how networks are protected at the edge.",
+      ["OSI Model", "TCP/IP Model", "IP Addressing", "Subnetting", "DNS", "DHCP", "HTTP & HTTPS", "TCP & UDP", "Ports & Protocols", "Routing & Switching", "Firewalls", "VPN"],
+      ["OSI layer", "CIDR", "Port", "Three-way handshake"],
+      ["Which protocol and port does HTTPS normally use?", ["UDP 53", "TCP 443", "TCP 80", "TCP 22"], 1, "HTTPS runs over TCP port 443. TCP 80 is plain HTTP, TCP 22 is SSH and UDP 53 is DNS."]),
+    M("Operating Systems (OS)", "Stage 2: the Linux and Windows skills you need to defend, investigate and administer the systems attackers target.",
+      ["Linux Fundamentals", "Linux Commands", "File Permissions", "Users & Groups", "Windows Fundamentals", "Windows Registry", "PowerShell", "Command Prompt", "Process Management", "System Logs", "Active Directory", "System Administration"],
+      ["chmod", "Registry hive", "Domain controller", "Event log"],
+      ["On Linux, what does chmod 750 give a file's group?", ["Read, write and execute", "Read and execute", "Read only", "No access"], 1, "7 = rwx for the owner, 5 = r-x (read and execute) for the group, 0 = no access for others."]),
+    M("Cybersecurity Fundamentals", "Stage 3: the principles and controls every security role is built on.",
+      ["CIA Triad", "Authentication", "Authorization", "Encryption", "Hashing", "Access Control", "Network Security", "Endpoint Security", "Web Security", "Vulnerability Management", "Security Policies", "Multi-Factor Authentication"],
+      ["CIA triad", "Least privilege", "Hash", "MFA"],
+      ["What is the key difference between hashing and encryption?", ["Hashing is faster encryption", "Hashing is one-way; encryption can be reversed with the right key", "Encryption is one-way; hashing can be reversed", "There is no difference"], 1, "A hash cannot be turned back into the original data, so it is used for integrity checks and password storage. Encrypted data can be decrypted with the key."]),
+    M("Ethical Hacking", "Stage 4: think like an attacker — recon, scanning and web testing — practised only in your own authorised lab.",
+      ["Reconnaissance", "Footprinting", "Port Scanning", "Nmap", "Wireshark", "Burp Suite", "Metasploit", "OWASP Top 10", "SQL Injection", "Cross-Site Scripting (XSS)", "Vulnerability Scanning", "Penetration Testing"],
+      ["Reconnaissance", "OWASP Top 10", "SQL injection", "XSS"],
+      ["What is the most effective fix for SQL injection?", ["Hiding error messages", "Parameterised queries (prepared statements)", "Blocking the word SELECT", "Using HTTPS"], 1, "Parameterised queries keep user input separate from the SQL command, so input can never change the query's structure."]),
+    M("Security Monitoring", "Stage 5: the SOC analyst's daily work — collecting logs, spotting threats and turning alerts into decisions.",
+      ["Log Analysis", "Event Monitoring", "SIEM Fundamentals", "Splunk", "Microsoft Sentinel", "Elastic Security", "Threat Detection", "Security Alerts", "Incident Correlation", "Use Case Development", "Threat Intelligence", "MITRE ATT&CK"],
+      ["SIEM", "Correlation rule", "IOC", "MITRE ATT&CK"],
+      ["A SIEM shows 300 failed logins for one account in two minutes, then one success. What does this most likely indicate?", ["Normal user behaviour", "A successful brute-force or password-guessing attack", "A DNS outage", "A software update"], 1, "Many rapid failures followed by a success is a classic brute-force pattern (MITRE ATT&CK T1110) and should be escalated."]),
+    M("Incident Response", "Stage 6: what to do when an alert is real — investigate, contain, recover and learn from it.",
+      ["Incident Identification", "Incident Classification", "Threat Investigation", "Evidence Collection", "Digital Forensics", "Security Reporting", "Malware Analysis", "Containment", "Eradication", "Recovery", "Root Cause Analysis", "Incident Documentation"],
+      ["Chain of custody", "Containment", "Eradication", "Root cause"],
+      ["A laptop is confirmed infected with ransomware. What is the first response step?", ["Wipe the laptop immediately", "Isolate it from the network to contain the spread", "Pay the ransom", "Email all staff the malware sample"], 1, "Containment comes first: isolating the device stops the spread and preserves evidence for the investigation."]),
+    M("Security Automation", "Stage 7: scripts and playbooks that remove repetitive work and speed up detection and response.",
+      ["Python Basics", "Bash Scripting", "PowerShell Scripting", "Log Parsing", "Security Automation", "API Integration", "IOC Extraction", "YARA Rules", "Regular Expressions", "Automated Alerting", "Threat Hunting", "Security Playbooks"],
+      ["Regex", "IOC", "YARA rule", "Playbook"],
+      ["What are YARA rules mainly used for?", ["Blocking ports on a firewall", "Identifying malware by matching text or binary patterns in files", "Encrypting log files", "Scheduling scripts"], 1, "YARA rules describe patterns (strings, bytes, conditions) that identify or classify malware samples."]),
+    M("Portfolio Projects", "Four hands-on projects that bring every stage together and give you work to show employers.",
+      ["Project: Build a SIEM Home Lab", "Project: Phishing Email Detection System", "Project: Vulnerability Assessment Lab", "Project: Network Traffic Analysis Using Wireshark"],
+      ["Home lab", "Detection rule", "Findings report", "Packet capture"],
+      ["What makes a portfolio project most convincing to an employer?", ["A screenshot of the final result only", "A clear write-up of the goal, setup, steps, findings and what you learned", "The number of tools installed", "How long it took"], 1, "A documented project shows how you think and communicate, which matters as much as the technical result."], { project: true })
+  ]
+
 }
 ];
+
+/* ---------- 2027 courses: how the world's systems are secured ----------
+   Topic coverage inspired by the free visual explainer "Well-Kept Secrets"
+   by Dilum Sanjaya (well-kept-secrets.vercel.app). All text here is original. */
+const WKS = { label: "Well-Kept Secrets by Dilum Sanjaya: free animated diagrams for these topics", href: "https://well-kept-secrets.vercel.app" };
+const C27 = (slug, title, level, duration, short, overview, extra, modules) => ({
+  slug, route: "/courses/" + slug, icon: "shield", accent: "#8B5CF6", category: "Cybersecurity", level, duration, isNew: true,
+  title, short, overview,
+  audience: ["Students and IT professionals who want to understand how real-world security works", "Developers who build systems that handle passwords, payments or personal data", "Security learners preparing for 2027 roles"],
+  prerequisites: ["Comfort using a computer and a web browser", "Basic networking knowledge helps (see Network Setup & Administration)", "Only school-level maths; every calculation is worked step by step"],
+  tools: ["A modern web browser for the MND CODE lab", "Wireshark (free) for the network lessons", "Python 3 (optional) for the worked number examples"],
+  faqs: [["Do I need advanced maths?", "No. The maths is shown with small numbers you can check by hand. Understanding the idea matters more than the algebra."], ["Can I try the attacks shown in this course?", "Only in your own lab or on systems you are authorised to test. Testing any other system can be illegal. Every attack in this course is paired with the defence that stops it."], ["Does this course award a certificate?", "MND CODE does not currently issue certificates or claim accreditation. This is independent study."]],
+  rules: "Attacks are explained so you can understand and defend against them. Only practise on systems you own or are explicitly authorised to test.",
+  reading: [WKS],
+  ...extra, modules
+});
+const NEW_2027 = [
+C27("cryptography-essentials-2027", "Cryptography Essentials 2027", "Beginner", "6 weeks",
+  "How secrets are kept: classic ciphers, keys, hashing, randomness, key exchange, RSA, elliptic curves and digital signatures, explained with small worked examples.",
+  "Phones, bank cards, websites and Bitcoin all depend on a few pieces of public maths. This course starts with what 'secure' actually means, follows codes from Caesar to Enigma, and builds up to the tools used today: symmetric keys, block-cipher modes, hash functions, message authentication, key exchange, RSA, elliptic curves and digital signatures. Each idea is shown first as an attack, then as the fix.",
+  { objectives: ["Explain the five security goals: secrecy, integrity, authenticity, freshness and availability", "Explain why key length decides whether brute force is practical", "Choose the right tool between encryption, hashing, MACs and signatures", "Work through Diffie–Hellman and RSA with small numbers", "Explain why weak randomness breaks otherwise strong cryptography"],
+    outcomes: ["Explain how modern cryptography works", "Spot misuse such as ECB mode or weak random numbers", "Read a certificate or signature with confidence"],
+    skills: ["Symmetric encryption (AES)", "Block-cipher modes", "Hash functions", "MACs & AEAD", "Diffie–Hellman", "RSA", "Elliptic curves", "Digital signatures"],
+    related: ["cryptography-for-security-professionals", "web-and-network-security-2027"], next: "web-and-network-security-2027" },
+  [
+    M("Why Security Rests on Maths", "Where cryptography shows up in daily life, who can see your messages on the way, and what 'secure' really means.",
+      ["Where cryptography runs in everyday life", "Who handles a message between you and your bank", "The five security goals: secrecy, integrity, authenticity, freshness, availability", "Hard problems: easy one way, hopeless the other"],
+      ["Confidentiality", "Integrity", "Authenticity", "One-way function"],
+      ["An attacker records your 'transfer ₹500' message and sends it again later. Which security goal does this attack?", ["Secrecy", "Freshness", "Availability", "Integrity"], 1, "A replayed message is genuine but old. Freshness (nonces, timestamps, sequence numbers) is what stops replays."]),
+    M("Ciphers, Keys & Brute Force", "From hand ciphers to AES: what keys are, how ciphers were broken, and why block-cipher modes matter.",
+      ["From Caesar to Enigma: classic ciphers and how they were broken", "Keys and brute force: why 56 bits fell and 128 bits holds", "AES and symmetric encryption", "Block-cipher modes: why ECB leaks patterns and GCM does not"],
+      ["Key space", "Frequency analysis", "AES", "ECB mode"],
+      ["Why is ECB mode unsafe for encrypting an image?", ["It is too slow", "Identical input blocks give identical output blocks, so the picture's outline shows through", "It needs a 512-bit key", "It cannot decrypt"], 1, "ECB encrypts every block the same way, so repeated patterns in the input stay visible. Modes like CBC or GCM mix in an IV or counter."]),
+    M("Hashes, Seals & Randomness", "Fingerprints for data, how to detect tampering, and why random numbers matter so much.",
+      ["Hash functions: SHA-256, and how MD5 and SHA-1 were broken", "Message authentication codes (HMAC)", "Authenticated encryption (AEAD)", "Randomness failures: weak keys, the PS3 and Bitcoin wallets"],
+      ["Collision", "HMAC", "AEAD", "CSPRNG"],
+      ["Why isn't a plain hash enough to prove a message wasn't changed by an attacker?", ["Hashes are reversible", "An attacker who changes the message can simply compute a new hash; a MAC needs a secret key", "Hashes are too long", "Hashes only work on text"], 1, "Anyone can recompute a hash. A MAC mixes in a secret key, so only someone with the key can produce a valid tag."]),
+    M("Public-Key Cryptography", "How strangers agree on secrets and prove who they are, with numbers small enough to check.",
+      ["Diffie–Hellman key exchange", "RSA step by step", "Why factoring is hard and how key sizes are chosen", "Elliptic curves", "Digital signatures"],
+      ["Public key", "Private key", "Modular arithmetic", "Signature"],
+      ["Alice signs a document with her private key. Who can check the signature?", ["Only Alice", "Only Bob", "Anyone with Alice's public key", "Nobody"], 2, "Signing uses the private key; anyone can verify with the matching public key, but nobody can forge a signature without the private key."])
+  ]),
+C27("web-and-network-security-2027", "Web, Wi-Fi & Account Security 2027", "Intermediate", "8 weeks",
+  "How HTTPS, DNS, Wi-Fi and logins are protected, and how they are attacked: TLS 1.3, certificates, SSL stripping, WPA2/WPA3, password storage, phishing, passkeys, OAuth, SQL injection, XSS and supply-chain attacks.",
+  "This course follows your data from your device to a website and back. You see what plain HTTP exposes, how certificates and the TLS 1.3 handshake fix it, and how DNS and SSL-stripping attacks try to get around it. Then you move to Wi-Fi, from WEP to WPA3 and the café attacker, and to accounts: password storage, sessions, phishing, two-factor, passkeys and 'Log in with Google'. The last module covers the software bugs behind most breaches.",
+  { objectives: ["Explain what TLS 1.3 protects and how certificates prove a site's identity", "Recognise DNS spoofing, SSL stripping and evil-twin attacks and their defences", "Explain how WPA2 and WPA3 protect Wi-Fi passwords", "Store passwords safely and explain why passkeys resist phishing", "Explain and prevent SQL injection, XSS, memory bugs and supply-chain attacks"],
+    outcomes: ["Explain HTTPS end to end", "Secure logins and sessions", "Recognise and fix common web vulnerabilities"],
+    skills: ["TLS 1.3", "Certificates & PKI", "DNSSEC & HSTS", "WPA2/WPA3", "Argon2 / bcrypt", "MFA & passkeys", "OAuth / OpenID Connect", "SQL injection & XSS prevention"],
+    related: ["web-application-hacking-owasp-top-10", "cryptography-essentials-2027"], next: "payments-and-crypto-security-2027" },
+  [
+    M("HTTPS & the Web", "What plain HTTP exposes and how certificates and TLS fix it.",
+      ["HTTP in plain text: what anyone on the path can see", "Certificates and certificate authorities", "The TLS 1.3 handshake", "DNS spoofing and DNSSEC", "SSL stripping and HSTS"],
+      ["TLS", "Certificate authority", "HSTS", "DNSSEC"],
+      ["What does HSTS protect against?", ["SQL injection", "A browser being tricked into using plain HTTP instead of HTTPS", "Weak passwords", "Wi-Fi cracking"], 1, "HSTS tells the browser to always use HTTPS for a site, so an attacker cannot quietly downgrade the connection to HTTP."]),
+    M("Wi-Fi Security", "Radio anyone can hear, and the locks that protect it.",
+      ["How Wi-Fi works: beacons, probes and joining a network", "WEP: why it was broken by design", "WPA2 and the four-way handshake", "Cracking Wi-Fi passwords, WPS, and how WPA3 stops offline guessing", "The café attacker: ARP spoofing, evil twins and fake login pages"],
+      ["SSID", "Four-way handshake", "WPA3-SAE", "Evil twin"],
+      ["Why does WPA3 resist offline password guessing better than WPA2-Personal?", ["It uses longer SSIDs", "Its SAE handshake doesn't give eavesdroppers anything to test guesses against offline", "It disables encryption", "It only works on 5 GHz"], 1, "With WPA2, a captured handshake can be attacked offline. WPA3's SAE exchange forces each guess to be an online interaction."]),
+    M("Accounts & Logins", "How sites remember you, and how attackers steal that memory.",
+      ["Storing and cracking passwords: salts, bcrypt and Argon2", "Sessions and cookies", "Phishing, SMS codes, SIM swaps and two-factor authentication", "Passkeys", "OAuth and OpenID Connect ('Log in with Google')"],
+      ["Salt", "Session cookie", "SIM swap", "Passkey"],
+      ["Why do passkeys resist phishing?", ["They are longer passwords", "The key pair is tied to the real site's domain, so a fake site cannot use it", "They are sent by SMS", "They never expire"], 1, "A passkey only signs in to the domain it was created for. A look-alike phishing domain gets nothing it can use."]),
+    M("Software Vulnerabilities", "The bugs behind most breaches and the fixes that end them.",
+      ["SQL injection", "Cross-site scripting (XSS)", "Memory bugs and Heartbleed", "Zero-days and spyware", "Supply-chain attacks"],
+      ["Parameterised query", "CSP", "Buffer over-read", "Supply chain"],
+      ["Heartbleed let attackers read server memory because the server:", ["Used weak passwords", "Trusted a length value from the request and read past the end of a buffer", "Had no firewall", "Used HTTP"], 1, "Heartbleed was a missing bounds check: the server returned as many bytes as the client claimed, leaking keys and passwords from memory."])
+  ]),
+C27("payments-and-crypto-security-2027", "Payments, Bitcoin & Critical Infrastructure Security 2027", "Intermediate", "8 weeks",
+  "How money and essential services are protected: card payments, chip and contactless, online payments, bank heists, Bitcoin and DeFi, BGP, undersea cables and GPS, SS7, power-grid attacks, Stuxnet, ransomware and the CrowdStrike outage.",
+  "This course studies the systems that would hurt most if they failed. You trace a card payment from terminal to bank, see how chips and tokens ended card cloning, and look at real bank heists. You learn how Bitcoin works without a bank, and how smart contracts, exchanges and bridges were drained. Finally you study the internet's routing, cables, phone networks and power grids, and real incidents like Stuxnet, ransomware at hospitals and pipelines, and a single faulty update that crashed millions of computers.",
+  { objectives: ["Trace a card payment and explain how EMV chips and tokenisation stop cloning", "Explain how online payments, 3-D Secure and payment-page scripts are attacked and defended", "Explain Bitcoin's blockchain, proof of work, keys and transactions", "Explain why most crypto losses come from stolen keys rather than broken maths", "Analyse real infrastructure incidents: BGP hijacks, SS7 abuse, grid attacks, Stuxnet and ransomware"],
+    outcomes: ["Explain payment security end to end", "Explain how Bitcoin and DeFi can fail", "Analyse major infrastructure incidents"],
+    skills: ["EMV & tokenisation", "PCI DSS concepts", "Blockchain fundamentals", "Wallet & key security", "BGP & RPKI", "OT/ICS security", "Ransomware resilience", "Incident analysis"],
+    related: ["blue-team-and-soc-analyst", "web-and-network-security-2027"], next: "ai-security-2027" },
+  [
+    M("Payment Security", "From tapping a card to the money moving a day later.",
+      ["Anatomy of a card payment", "From magnetic stripe to chip: skimmers, RAM scrapers and one-time codes", "Tap to pay, NFC relay attacks and phone-wallet tokens", "Paying online: card-skimming scripts, hosted fields and 3-D Secure", "Bank heists: SWIFT fraud and ATM cash-outs"],
+      ["EMV", "Tokenisation", "3-D Secure", "SWIFT"],
+      ["Why can't a skimmed copy of an EMV chip transaction be replayed?", ["The chip is encrypted with a password", "Each transaction includes a fresh one-time cryptogram the bank checks", "Chips don't store card numbers", "Shops block copied cards"], 1, "The chip signs each payment with a unique cryptogram, so a recorded transaction is useless a second time."]),
+    M("Bitcoin & Blockchain Security", "Money without a bank, and how it gets stolen.",
+      ["The double-spend problem and how Bitcoin solves it", "Blocks and proof of work", "Keys, wallets and seed phrases", "Anatomy of a Bitcoin transaction", "Smart contracts and DeFi hacks", "What could break Bitcoin: 51% attacks and consensus bugs", "Crypto heists: exchanges and bridges"],
+      ["Proof of work", "Seed phrase", "UTXO", "51% attack"],
+      ["In most big crypto heists, what did attackers actually break?", ["SHA-256", "Elliptic-curve maths", "Key management: stolen or compromised private keys and signers", "The blockchain itself"], 2, "The maths held. Attackers stole keys through phishing, malware or compromised signing setups."]),
+    M("Internet & Critical Infrastructure", "The networks, cables, phone systems and power grids everything else runs on.",
+      ["BGP hijacks: how one false route can take a site offline", "Undersea cables, satellites and GPS spoofing", "Phone networks and SS7: location tracking and SMS interception", "Power-grid attacks: Ukraine 2015 and 2016", "Stuxnet: crossing the air gap", "Ransomware in the real world: WannaCry, Colonial Pipeline, Change Healthcare", "One bad update: the CrowdStrike outage of July 2024"],
+      ["BGP", "RPKI", "SS7", "ICS / SCADA"],
+      ["The July 2024 CrowdStrike outage is an example of:", ["A ransomware attack", "A nation-state hack", "A faulty update with no attacker, showing why staged rollouts matter", "A DNS hijack"], 2, "No attacker was involved. A bad content update pushed to every machine at once crashed them, which is why staged rollouts and rollback plans matter."])
+  ]),
+C27("ai-security-2027", "AI Security 2027", "Intermediate", "5 weeks",
+  "How AI changes security on both sides: AI against encryption, AI bug hunters, deepfakes and AI phishing, prompt injection, AI agents with access, poisoned models and protecting model weights.",
+  "AI tools now find bugs, write phishing emails, clone voices and act on our behalf with real access to email, code and money. This course separates what AI can and cannot do against encryption, then covers the new attack surface: deepfake fraud, prompt injection, over-privileged AI agents, poisoned models and training data, and theft of model weights. Every topic ends with practical defences you can apply.",
+  { objectives: ["Explain what AI can and cannot do against AES, RSA and passwords", "Explain how AI is used to find and fix software vulnerabilities", "Recognise deepfake and AI-phishing fraud and apply call-back verification", "Explain prompt injection and limit what an AI agent can do", "Check model files and data sources before loading them"],
+    outcomes: ["Assess AI-related security risks", "Defend against prompt injection", "Set safe limits for AI agents"],
+    skills: ["Prompt injection defence", "AI agent least privilege", "Deepfake verification", "Model supply-chain checks", "Data poisoning awareness", "AI-assisted vulnerability research"],
+    related: ["social-engineering-and-phishing-awareness", "quantum-and-post-quantum-security-2027"], next: "quantum-and-post-quantum-security-2027" },
+  [
+    M("AI as Attacker and Defender", "What AI really changes, and what it doesn't.",
+      ["Can AI break encryption?", "AI bug hunters: finding and fixing vulnerabilities", "Deepfakes and AI phishing", "The call-back rule and other checks that still work"],
+      ["Deepfake", "Vishing", "Fuzzing", "Patch window"],
+      ["A video call from your 'CFO' asks for an urgent transfer. What is the safest check?", ["Ask them to turn the camera on", "Hang up and call back on a number you already know", "Check the call quality", "Reply by email to the same thread"], 1, "Deepfakes can pass a video check. Calling back on an independently known number is a check an impersonator cannot intercept."]),
+    M("Securing AI Systems", "The new attack surface that AI models and agents create.",
+      ["Prompt injection: when data is read as instructions", "AI agents with access to email, code, shells and wallets", "Poisoned models and training data", "Guarding model weights and preventing model theft"],
+      ["Prompt injection", "Confused deputy", "Data poisoning", "Model weights"],
+      ["An AI agent can read web pages, access private email and send messages. Why is that combination risky?", ["It's too slow", "Hidden instructions on a page could make it leak private data to an attacker", "Agents can't read email", "It uses too much memory"], 1, "Untrusted input, private data and a way to send data out together let an attacker use the agent against you. Remove one of the three, or require human approval."])
+  ]),
+C27("quantum-and-post-quantum-security-2027", "Quantum Computing & Post-Quantum Security 2027", "Advanced", "6 weeks",
+  "What quantum computers can and cannot break: qubits, interference, Shor's and Grover's algorithms, error correction, 'harvest now, decrypt later', lattices, ML-KEM, post-quantum TLS and signatures, and the migration to 2035.",
+  "Quantum computers threaten RSA and elliptic curves, but not in the way headlines suggest. This course explains qubits and interference without hype, works through Shor's and Grover's algorithms, and looks at how many qubits breaking RSA-2048 really needs. Then it covers the fix: lattice-based cryptography, ML-KEM and ML-DSA, the hybrid key exchange already used in browsers, post-quantum Signal and SSH, and how organisations plan the migration. It ends with end-to-end encryption, VPNs and Tor, a real breach walkthrough, and a review of what would hold or break.",
+  { objectives: ["Explain qubits and interference without the 'tries every answer at once' myth", "Explain why Shor's algorithm breaks RSA and ECC while Grover's only weakens AES", "Explain 'harvest now, decrypt later' and why key exchange must change first", "Describe ML-KEM, ML-DSA and hybrid post-quantum TLS", "Plan a cryptographic inventory and post-quantum migration"],
+    outcomes: ["Judge quantum headlines critically", "Explain post-quantum cryptography", "Plan a post-quantum migration"],
+    skills: ["Quantum computing basics", "Shor & Grover", "Lattice cryptography", "ML-KEM / ML-DSA", "Hybrid TLS", "Crypto inventory & migration", "Zero trust"],
+    related: ["cryptography-essentials-2027", "cryptography-for-security-professionals"], next: null },
+  [
+    M("Quantum Computing Basics", "What a qubit is and where quantum speed-ups come from.",
+      ["Bits and qubits", "Interference", "Shor's algorithm: factoring 15 by hand", "Grover's algorithm and why AES-256 holds", "Noise and error correction"],
+      ["Qubit", "Superposition", "Interference", "Logical qubit"],
+      ["Against AES-256, Grover's algorithm:", ["Breaks it instantly", "Roughly halves the effective key strength, leaving it still secure", "Has no effect", "Only works on RSA"], 1, "Grover gives a square-root speed-up, so AES-256 behaves like a 128-bit key, which is still far beyond brute force."]),
+    M("The Quantum Threat", "How real the threat is, and why it matters today.",
+      ["How big a quantum computer must be to break RSA-2048", "Quantum headlines vs reality: a checklist", "Harvest now, decrypt later", "Bitcoin vs quantum computers"],
+      ["RSA-2048", "Physical vs logical qubits", "Harvest now, decrypt later", "Exposed public key"],
+      ["Why must key exchange move to post-quantum before signatures?", ["Signatures are already quantum-safe", "Traffic recorded today can be decrypted later, but a signature only has to resist forgery at the time it is checked", "Key exchange is easier to change", "Browsers require it"], 1, "Recorded encrypted traffic stays at risk forever. A signature only has to resist forgery while it is still being trusted."]),
+    M("Post-Quantum Cryptography", "The new maths and how it is being deployed.",
+      ["Lattices and learning with errors", "ML-KEM (Kyber) step by step", "Hybrid post-quantum TLS: X25519MLKEM768", "Post-quantum signatures: ML-DSA, SLH-DSA and FN-DSA", "Post-quantum Signal, iMessage and SSH", "The great migration: inventories and the 2035 deadline"],
+      ["Lattice", "ML-KEM", "Hybrid key exchange", "Crypto agility"],
+      ["Why do browsers use a hybrid of X25519 and ML-KEM rather than ML-KEM alone?", ["ML-KEM is slower", "If either algorithm is broken, the connection stays secure as long as the other holds", "X25519 is quantum-safe", "It's required for HTTP/1.1"], 1, "Hybrid key exchange combines a well-tested classical algorithm with a new post-quantum one, so a flaw in either alone doesn't expose traffic."]),
+    M("Privacy & the Big Picture", "Encryption you use every day, a real breach, and what would hold under every threat.",
+      ["End-to-end encryption and what still leaks", "VPNs and Tor: what each hides and from whom", "Anatomy of a breach: the Target attack and zero trust", "Capstone: what holds, what bends, what breaks"],
+      ["End-to-end encryption", "Metadata", "Onion routing", "Zero trust"],
+      ["In the Target breach, attackers first got in through:", ["A quantum computer", "Stolen credentials from a heating and air-conditioning contractor", "A broken TLS certificate", "A Wi-Fi password"], 1, "A phishing email to a third-party contractor gave attackers network credentials, which they used to reach the payment systems. That is why zero trust and vendor access controls matter."], { project: true })
+  ])
+];
+BASE_COURSES.push(...NEW_2027);
 
 /* ---------- authored lessons (full content). Other lessons render as structured outlines. ---------- */
 const LESSONS = {
@@ -2830,7 +3012,8 @@ db.execute(query, [input]);</code></pre>
 const PATHS = [
   { id: "network-admin", title: "Network Administrator", icon: "network", for: "Beginners aiming for IT support, NOC or junior network roles.", steps: ["IT fundamentals (self-check)", "Network Setup & Administration — Modules 1–8", "Lab: subnetting, OSI, packet journey, DNS", "Project: small-office network design", "Assessment & revision"], courses: ["networking"] },
   { id: "cloud-network", title: "Cloud Network Engineer", icon: "cloud", for: "Learners with networking basics moving into cloud infrastructure.", steps: ["Network Setup & Administration — Modules 2–4 refresher", "Cloud Computing & Networking — Modules 1–7", "Lab: cloud architecture builder, firewall rules", "Infrastructure as code with Terraform", "Project: segmented, cost-aware cloud network"], courses: ["networking", "cloud-computing"] },
-  { id: "security-analyst", title: "Security Analyst & Pentester", icon: "shield", for: "Learners who want to assess and defend systems responsibly.", steps: ["Network Setup & Administration — core modules", "Ethical Hacking — Modules 1–4 (fundamentals, Linux, lab)", "Ethical Hacking — Modules 5–9 (methodology)", "Lab: vulnerability prioritisation, report writing", "Capstone: full assessment report in an authorized lab"], courses: ["networking", "ethical-hacking"] }
+  { id: "security-analyst", title: "Security Analyst & Pentester", icon: "shield", for: "Learners who want to assess and defend systems responsibly.", steps: ["Network Setup & Administration — core modules", "Ethical Hacking — Modules 1–4 (fundamentals, Linux, lab)", "Ethical Hacking — Modules 5–9 (methodology)", "Lab: vulnerability prioritisation, report writing", "Capstone: full assessment report in an authorized lab"], courses: ["networking", "ethical-hacking"] },
+  { id: "cybersecurity-2027", title: "Cybersecurity Roadmap 2027", icon: "shield", for: "Beginners who want to study cybersecurity in the right order and land a SOC or security analyst role in 2027.", steps: ["Networking — OSI, TCP/IP, subnetting, DNS, firewalls, VPN", "Operating systems — Linux, Windows, PowerShell, Active Directory", "Cybersecurity fundamentals and ethical hacking in an authorised lab", "Security monitoring and incident response — SIEM, MITRE ATT&CK, forensics", "Security automation, then four portfolio projects"], courses: ["cybersecurity-roadmap-2027"] }
 ];
 const PROJECTS = [
   { title: "Small office network design", course: "networking", level: "Beginner", icon: "network", brief: "Design a network for a 25-person office with staff, guest and printer segments. Deliver a topology diagram, IP plan and equipment list.", deliver: ["Requirements summary", "Topology diagram", "IPv4 addressing plan", "Justified equipment list"], pdf: "projects/Project Small Office Network Design (25-User Office).pdf", guide: "small-office-network" },

@@ -18,6 +18,8 @@ import About from "./pages/About.jsx";
 import Courses from "./pages/Courses.jsx";
 import CourseDetail from "./pages/CourseDetail.jsx";
 import LearningPaths from "./pages/LearningPaths.jsx";
+import Guides from "./pages/Guides.jsx";
+import Explainers, { ExplainerPage } from "./pages/Explainers.jsx";
 import Projects from "./pages/Projects.jsx";
 import ProjectGuide from "./pages/ProjectGuide.jsx";
 import Resources from "./pages/Resources.jsx";
@@ -111,6 +113,9 @@ function Layout() {
               <Route path="/courses" element={<Courses />} />
               <Route path="/courses/:slug" element={<CourseDetail />} />
               <Route path="/learning-paths" element={<LearningPaths />} />
+              <Route path="/guides" element={<Guides />} />
+              <Route path="/explainers" element={<Explainers />} />
+              <Route path="/explainers/:id" element={<ExplainerPage />} />
               <Route path="/projects" element={<Guard><Projects /></Guard>} />
               <Route path="/projects/:slug" element={<Guard><ProjectGuide /></Guard>} />
               <Route path="/resources" element={<Guard><Resources /></Guard>} />

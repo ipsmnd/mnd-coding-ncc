@@ -110,7 +110,7 @@ export function CourseCard({ c, big = false }) {
       <div className="course-art"><CourseArt slug={c.slug} accent={c.accent} />
         <span className="chip chip-cyan" style={{ position: "absolute", top: 14, left: 14, background: "rgba(7,10,18,.75)" }}>{c.category}</span></div>
       <div className="course-body">
-        <div className="row"><LevelChip level={c.level} /></div>
+        <div className="row"><LevelChip level={c.level} />{c.isNew && <span className="chip chip-purple">New 2027</span>}</div>
         <h3>{c.title}</h3><p>{c.short}</p>
         <div className="facts"><div><b>{c.modules.length}</b>modules</div><div><b>{c.lessons.length}</b>lessons</div><div><b>≈{c.hours} h</b>estimate</div></div>
         {big && <Outcomes items={c.outcomes || []} />}

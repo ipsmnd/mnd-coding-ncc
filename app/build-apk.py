@@ -6,8 +6,10 @@ zipaligns and signs the result with app/mnd-debug.keystore (created on first run
 
 Usage:  npm run build          (creates dist/)
         python app/build-apk.py
-Needs:  Java (keytool) on PATH. Android build-tools r36 are downloaded once
-        (~58 MB, SHA-1 verified) into %LOCALAPPDATA%/mnd-apk-tools.
+Needs:  Java (keytool) on PATH. Uses the Android SDK build-tools if installed
+        (ANDROID_HOME, ANDROID_SDK_ROOT or the default SDK folder); otherwise, on
+        Windows, build-tools r36 are downloaded once (~58 MB, SHA-1 verified)
+        into %LOCALAPPDATA%/mnd-apk-tools.
 """
 import hashlib, os, shutil, subprocess, sys, urllib.request, zipfile
 from pathlib import Path
@@ -27,10 +29,35 @@ BT_SHA1 = "f16ccffd34de8790dede813a6c7d8e2c11a27b50"
 KEEP_FROM_BASE = {"assets/public/cordova.js", "assets/public/cordova_plugins.js"}
 
 
+WIN = os.name == "nt"
+EXE, BAT = (".exe", ".bat") if WIN else ("", "")
+
+
+def sdk_build_tools():
+    """Newest build-tools folder from an installed Android SDK, if any."""
+    roots = [os.environ.get("ANDROID_HOME"), os.environ.get("ANDROID_SDK_ROOT"),
+             Path.home() / "Library/Android/sdk", Path.home() / "Android/Sdk",
+             Path(os.environ.get("LOCALAPPDATA", Path.home())) / "Android/Sdk"]
+    for root in filter(None, roots):
+        bt_root = Path(root) / "build-tools"
+        if bt_root.is_dir():
+            found = sorted((d for d in bt_root.iterdir() if (d / ("zipalign" + EXE)).exists()),
+                           key=lambda d: [int(x) if x.isdigit() else 0 for x in d.name.replace("-", ".").split(".")])
+            if found:
+                return found[-1]
+    return None
+
+
 def build_tools():
+    sdk = sdk_build_tools()
+    if sdk:
+        print("Using Android build-tools in", sdk)
+        return sdk
     bt = TOOLS / "android-16"
     if (bt / "zipalign.exe").exists():
         return bt
+    if not WIN:
+        sys.exit("Android build-tools not found. Install them with Android Studio (SDK Manager) or set ANDROID_HOME.")
     TOOLS.mkdir(parents=True, exist_ok=True)
     zpath = TOOLS / "build-tools.zip"
     print("Downloading Android build-tools r36 ...")
@@ -79,10 +106,10 @@ def main():
     unsigned, aligned = APP / "_unsigned.apk", APP / "_aligned.apk"
     try:
         repack(unsigned)
-        subprocess.run([str(bt / "zipalign.exe"), "-f", "-p", "4", str(unsigned), str(aligned)], check=True)
-        subprocess.run([str(bt / "apksigner.bat"), "sign", "--ks", str(KEYSTORE), "--ks-pass", "pass:" + KS_PASS,
+        subprocess.run([str(bt / ("zipalign" + EXE)), "-f", "-p", "4", str(unsigned), str(aligned)], check=True)
+        subprocess.run([str(bt / ("apksigner" + BAT)), "sign", "--ks", str(KEYSTORE), "--ks-pass", "pass:" + KS_PASS,
                         "--ks-key-alias", KEY_ALIAS, "--v4-signing-enabled", "false", "--out", str(OUT_APK), str(aligned)], check=True)
-        subprocess.run([str(bt / "apksigner.bat"), "verify", "--verbose", str(OUT_APK)], check=True)
+        subprocess.run([str(bt / ("apksigner" + BAT)), "verify", "--verbose", str(OUT_APK)], check=True)
     finally:
         for f in (unsigned, aligned):
             f.unlink(missing_ok=True)

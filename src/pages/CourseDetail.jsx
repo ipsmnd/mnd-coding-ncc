@@ -48,7 +48,7 @@ function Course({ c }) {
         <div className="wrap grid" style={{ gridTemplateColumns: narrow ? "minmax(0,1fr)" : "minmax(0,1.3fr) minmax(0,1fr)", gap: 40, alignItems: "center", position: "relative" }}>
           <div>
             <Crumbs list={[["Home", "/"], ["Courses", "/courses"], [c.title, ""]]} />
-            <div className="row"><LevelChip level={c.level} /><span className="chip chip-cyan">{c.category}</span>{c.custom && <span className="demo-flag">Created in admin</span>}</div>
+            <div className="row"><LevelChip level={c.level} /><span className="chip chip-cyan">{c.category}</span>{c.isNew && <span className="chip chip-purple">New 2027</span>}{c.custom && <span className="demo-flag">Created in admin</span>}</div>
             <h1 style={{ margin: "16px 0 0", maxWidth: "22ch" }}>{c.title}</h1>
             <p className="lead" style={{ marginTop: 16 }}>{c.overview || c.short}</p>
             <div className="hero-actions" style={{ marginTop: 24 }}>
@@ -95,7 +95,8 @@ function Course({ c }) {
         <div className="card stack"><h3>Practical exercises & projects</h3>
           {(() => { const t = c.modules.filter(m => m.project).flatMap(m => m.topics).slice(0, 6); return <Outcomes items={t.length ? t : ["Guided exercises in every lesson."]} icon={t.length ? "wrench" : "check"} />; })()}
           <Link className="btn btn-ghost btn-sm" to="/labs" style={{ alignSelf: "flex-start" }}>Open the browser lab <Icon name="arrow" /></Link></div>
-        <div className="card stack"><h3>Tools & software</h3><Outcomes items={c.tools || []} icon="terminal" /></div>
+        <div className="card stack"><h3>Tools & software</h3><Outcomes items={c.tools || []} icon="terminal" />
+          {c.reading && <><h3 style={{ marginTop: 8 }}>Further reading</h3><ul className="small">{c.reading.map(r => <li key={r.href}><a href={r.href} target="_blank" rel="noopener noreferrer">{r.label}</a></li>)}</ul></>}</div>
       </div></section>
       {c.faqs && <section className="section-tight"><div className="wrap"><div className="sec-head" style={{ marginBottom: 20 }}><span className="eyebrow">Course FAQ</span><h2>About this course</h2></div>
         <div className="acc">{c.faqs.map(([q, a]) => <FaqItem key={q} q={q} a={a} />)}</div><p className="xs dim" style={{ marginTop: 14 }}>Instructor details will be listed here once confirmed.</p></div></section>}
